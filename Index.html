@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Forever 💍</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  background:radial-gradient(circle at top,#111,#000);
+  overflow:hidden;
+}
+
+/* luxury glow background */
+body::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%,#ff2f6830,transparent 40%),
+    radial-gradient(circle at 80% 80%,#ffd70030,transparent 45%);
+  animation:lux 10s ease-in-out infinite alternate;
+}
+@keyframes lux{
+  from{opacity:.6}
+  to{opacity:1}
+}
+
+/* card */
+.card{
+  width:370px;
+  padding:34px;
+  border-radius:40px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(30px);
+  box-shadow:
+    0 50px 120px rgba(0,0,0,.8),
+    inset 0 0 30px rgba(255,255,255,.15);
+  text-align:center;
+  color:#fff;
+  position:relative;
+  z-index:5;
+  animation:cinema 1.4s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes cinema{
+  from{transform:scale(.5) translateY(80px);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+h2{
+  letter-spacing:1px;
+  text-shadow:0 0 25px #ff2f68;
+}
+p{
+  font-size:14px;
+  line-height:1.8;
+  opacity:.95;
+}
+
+/* input */
+input{
+  width:95%;
+  padding:10px;
+  border-radius:30px;
+  border:none;
+  outline:none;
+  margin:8px 0;
+  text-align:center;
+  background:rgba(255,255,255,.9);
+}
+
+/* photo ring */
+.photo{
+  width:165px;
+  height:165px;
+  margin:14px auto;
+  border-radius:50%;
+  padding:6px;
+  background:conic-gradient(
+    from 0deg,
+    #fff,
+    #ffd700,
+    #ff2f68,
+    #ffd700,
+    #fff
+  );
+  animation:diamond 8s linear infinite;
+  box-shadow:0 0 40px rgba(255,215,0,.8);
+}
+@keyframes diamond{
+  to{transform:rotate(360deg)}
+}
+.photo img{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  background:black;
+}
+
+/* buttons */
+button{
+  padding:13px 30px;
+  border-radius:40px;
+  border:none;
+  font-size:15px;
+  cursor:pointer;
+  margin:12px;
+}
+#yes{
+  background:linear-gradient(135deg,#ff2f68,#ffd700);
+  color:#000;
+  font-weight:600;
+  box-shadow:0 18px 50px rgba(255,215,0,.7);
+}
+#no{
+  background:#fff;
+  color:#000;
+}
+
+/* particles */
+.p{
+  position:absolute;
+  pointer-events:none;
+  animation:float 9s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(120vh) scale(.4);opacity:0}
+  25%{opacity:1}
+  100%{transform:translateY(-30vh) scale(1.3);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://assets.mixkit.co/music/preview/mixkit-cinematic-romance-1160.mp3">
+</audio>
+
+<div class="card" id="card">
+  <h2>💍 Forever Begins 💍</h2>
+
+  <input id="name" placeholder="Tumhara Naam ❤️">
+
+  <div class="photo">
+    <img id="preview" src="https://i.imgur.com/8Km9tLL.png">
+  </div>
+
+  <input type="file" accept="image/*" onchange="preview.src=URL.createObjectURL(event.target.files[0])">
+
+  <p>
+    Tum meri aadat nahi…  
+    meri zarurat ho 💖  
+    <br>
+    kya tum is kahani ko  
+    zindagi bhar likhogi? 💍
+  </p>
+
+  <button id="yes" onclick="yes()">YES 💎</button>
+  <button id="no" onclick="no()">NO 🙈</button>
+</div>
+
+<script>
+const music=document.getElementById("music");
+
+/* NO dissolve */
+function no(){
+  card.style.transition=".6s";
+  card.style.transform="scale(.2)";
+  card.style.opacity="0";
+  setTimeout(()=>card.remove(),600);
+}
+
+/* YES cinematic */
+function yes(){
+  music.volume=0;
+  music.play();
+  let f=setInterval(()=>{
+    if(music.volume<1) music.volume+=.03;
+    else clearInterval(f);
+  },120);
+
+  document.body.innerHTML=`
+  <div style="text-align:center;color:white">
+    <h1 style="font-size:42px;text-shadow:0 0 35px gold">
+      💍 SHE SAID YES 💍
+    </h1>
+    <h2>${name.value||"My Forever"} ❤️</h2>
+    <p>Ab ye sirf pyaar nahi — ek vaada hai ✨</p>
+    <img src="https://media.giphy.com/media/l0MYB8Ory7Hqefo9a/giphy.gif" width="280">
+  </div>`;
+}
+
+/* luxury particles */
+setInterval(()=>{
+  const p=document.createElement("div");
+  p.className="p";
+  p.innerHTML=["✨","💎","🌹","💖","💍"][Math.floor(Math.random()*5)];
+  p.style.left=Math.random()*100+"vw";
+  p.style.fontSize=(24+Math.random()*36)+"px";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),9000);
+},180);
+</script>
+
+</body>
+</html>
